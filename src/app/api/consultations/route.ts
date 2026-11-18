@@ -29,7 +29,7 @@ export async function POST(request: Request) {
 
     return NextResponse.json({
       success: true,
-      message: "Consultation booked successfully! A calendar invitation and confirmation will be sent shortly.",
+      message: "Consultation request received. Your preferred time is subject to confirmation.",
       bookingId: saved.id,
       data: saved,
     });

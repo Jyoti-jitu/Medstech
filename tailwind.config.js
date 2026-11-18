@@ -9,16 +9,16 @@ module.exports = {
     extend: {
       colors: {
         brand: {
-          red: "#20B2AA",
-          darkred: "#178F89",
+          red: "#076E65",
+          darkred: "#05584F",
           charcoal: "#20242B",
           darker: "#171A20",
           lightgrey: "#F5F6F8",
           softred: "#E8F8F7",
           border: "#E2E5EB",
           muted: "#6B7280",
-          teal: "#20B2AA",
-          darkteal: "#178F89",
+          teal: "#076E65",
+          darkteal: "#05584F",
           softteal: "#E8F8F7",
         },
       },

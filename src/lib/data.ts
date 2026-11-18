@@ -49,15 +49,15 @@ export interface PortfolioItem {
 
 export const COMPANY_INFO = {
   name: "MedsTech",
-  tagline: "Your Technology Partner in Modern Healthcare.",
-  heroHeadline: "Transforming Healthcare Through Technology.",
+  tagline: "Thoughtful technology for your practice.",
+  heroHeadline: "Your expertise. A stronger digital practice.",
   heroSubheading:
-    "Empowering doctors, clinics, and hospitals with intelligent digital solutions. From professional doctor websites to advanced clinical management systems and custom healthcare applications, MedsTech makes healthcare smarter, simpler, and more connected.",
+    "Professional doctor portfolios and intuitive clinic management software, thoughtfully designed to reflect your expertise and simplify your everyday.",
   vision: "To contribute to a smarter, more accessible, and technologically advanced healthcare ecosystem.",
   mission:
     "To empower healthcare professionals and institutions through reliable, customized, and innovative technology solutions.",
   aboutDescription:
-    "MedsTech is a healthcare technology and software development company focused on creating innovative digital solutions for doctors, clinics, hospitals, and healthcare organizations. We combine software engineering, modern application development, and research-driven innovation to simplify healthcare operations and improve digital experiences.",
+    "MedsTech is a healthcare technology company focused on doctor portfolio websites and clinic management software. We bring thoughtful design and practical software development together to help healthcare professionals present their expertise and organise their daily workflows.",
   email: "contact@medstech.in",
   phone: "+91 98765 43210",
   whatsapp: "919876543210",

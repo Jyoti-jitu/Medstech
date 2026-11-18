@@ -16,9 +16,9 @@ const jakarta = Plus_Jakarta_Sans({
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://medstech.in"),
-  title: "MedsTech | Premium Healthcare Technology & Digital Solutions Platform",
+  title: "MedsTech | Doctor Portfolios & Clinic Management Software",
   description:
-    "Transforming Healthcare Through Technology. Partner with MedsTech for professional doctor websites, Clinical Management Systems (CMS), Hospital Management Systems (HMS), and healthcare mobile apps.",
+    "Professional doctor portfolio websites and intuitive clinic management software. MedsTech helps you build a considered digital presence and simplify everyday practice workflows.",
   keywords: [
     "Healthcare Software Development Company",
     "Doctor Website Development",
@@ -35,7 +35,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "MedsTech | Your Technology Partner in Modern Healthcare",
     description:
-      "Empowering doctors, clinics, and hospitals with intelligent digital solutions. From doctor websites to advanced clinical management systems and custom healthcare applications.",
+      "Thoughtfully designed doctor portfolios and clinic management software. Your healthcare practice, with a clearer digital presence and simpler everyday workflows.",
     url: "https://medstech.in",
     siteName: "MedsTech",
     images: [
@@ -63,24 +63,11 @@ export default function RootLayout({
 }>) {
   const jsonLd = {
     "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
-    name: "MedsTech Healthcare Platform",
-    applicationCategory: "MedicalSoftware",
-    operatingSystem: "Web, iOS, Android, Cloud",
-    description:
-      "Enterprise healthcare technology solutions including doctor portfolio websites, clinical management systems, hospital operating systems, and healthcare AI research.",
-    offers: {
-      "@type": "Offer",
-      price: "0",
-      priceCurrency: "USD",
-      description: "Complimentary Technical Consultation & Scoping",
-    },
-    publisher: {
-      "@type": "Organization",
-      name: "MedsTech",
-      url: "https://medstech.in",
-      logo: "https://medstech.in/images/logo.png",
-    },
+    "@type": "Organization",
+    name: "MedsTech",
+    url: "https://medstech.in",
+    logo: "https://medstech.in/images/logo.png",
+    description: "Doctor portfolio websites and clinic management software for healthcare practices.",
   };
 
   return (

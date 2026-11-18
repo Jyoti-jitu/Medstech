@@ -1,402 +1,69 @@
 "use client";
 
-import React, { useState } from "react";
+import { useState } from "react";
 import Link from "next/link";
+import { CalendarDays, Check, ClipboardList, Globe2, HeartHandshake, Layers3, MessageSquareText, MonitorSmartphone, Plus, SlidersHorizontal, Stethoscope } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import HeroVisual from "@/components/HeroVisual";
-import ServiceCard from "@/components/ServiceCard";
-import ProductCard from "@/components/ProductCard";
-import WhyChooseUs from "@/components/WhyChooseUs";
-import ProcessTimeline from "@/components/ProcessTimeline";
-import PortfolioGrid from "@/components/PortfolioGrid";
-import ContactForm from "@/components/ContactForm";
 import ConsultationModal from "@/components/ConsultationModal";
-import RequestDemoModal from "@/components/RequestDemoModal";
-import { 
-  COMPANY_INFO, 
-  CAPABILITY_HIGHLIGHTS, 
-  SERVICES, 
-  PRODUCTS, 
-  CORE_VALUES 
-} from "@/lib/data";
-import { 
-  ArrowRight, 
-  Calendar, 
-  Stethoscope, 
-  Building2, 
-  Smartphone, 
-  Cpu, 
-  ShieldCheck, 
-  Sparkles, 
-  CheckCircle2, 
-  Target, 
-  Compass, 
-  HeartHandshake, 
-  Lightbulb,
-  PlayCircle
-} from "lucide-react";
+
+const steps = [
+  { icon: MessageSquareText, title: "First, we listen.", copy: "Tell us about your specialty, your patients, and the way your practice works." },
+  { icon: SlidersHorizontal, title: "Then, we make a plan.", copy: "Align on the right features, design direction, scope, and cost before development starts." },
+  { icon: MonitorSmartphone, title: "You see it take shape.", copy: "Review the design and key workflows together, with room for thoughtful refinements." },
+  { icon: HeartHandshake, title: "Launch with clarity.", copy: "Plan the handover, team training, and ongoing support your practice will need." },
+];
+const questions = [
+  { question: "Can I start with just a doctor portfolio?", answer: "Yes. Your website can be a standalone project, focused on your profile, expertise, clinic details, and appointment enquiries. We can discuss clinic software separately whenever you need it." },
+  { question: "Can the clinic software fit the way my team works?", answer: "We start by understanding your reception, consultation, and billing workflows. Your proposal will define the features and any customisation needed, so you know what is included before development begins." },
+  { question: "How much does a project cost?", answer: "Pricing depends on the scope: the pages or modules you need, integrations, content, and support. After our initial discussion, we prepare a proposal with deliverables, cost, and an estimated timeline." },
+  { question: "How do we discuss patient data and privacy?", answer: "Data access, hosting, backups, and any applicable privacy requirements should be agreed during scoping, before real patient information is introduced. Use only sample data when exploring the public demo." },
+];
 
 export default function HomePage() {
-  const [consultModalOpen, setConsultModalOpen] = useState(false);
-  const [demoModalOpen, setDemoModalOpen] = useState(false);
-  const [selectedDemoProduct, setSelectedDemoProduct] = useState("MedsTech Clinical");
-
-  const handleOpenDemo = (productName: string) => {
-    setSelectedDemoProduct(productName);
-    setDemoModalOpen(true);
-  };
-
-  const getCapabilityIcon = (iconName: string) => {
-    switch (iconName) {
-      case "Stethoscope": return Stethoscope;
-      case "Building2": return Building2;
-      case "Smartphone": return Smartphone;
-      default: return Cpu;
-    }
-  };
-
-  const getValueIcon = (name: string) => {
-    switch (name) {
-      case "HeartHandshake": return HeartHandshake;
-      case "Cpu": return Cpu;
-      case "ShieldCheck": return ShieldCheck;
-      default: return Lightbulb;
-    }
-  };
-
+  const [consultation, setConsultation] = useState<string | null>(null);
   return (
-    <div className="min-h-screen bg-white text-brand-charcoal flex flex-col justify-between">
-      {/* Sticky Navigation Bar */}
-      <Navbar onOpenConsultation={() => setConsultModalOpen(true)} />
-
-      <main>
-        {/* =========================================================================
-            1. HERO SECTION
-        ========================================================================= */}
-        <section className="relative pt-12 pb-20 sm:pt-16 sm:pb-28 bg-gradient-to-b from-brand-lightgrey/60 via-white to-white overflow-hidden bg-grid-pattern">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-            {/* Top Tagline Badge */}
-            <div className="text-center max-w-4xl mx-auto">
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider bg-brand-softred text-brand-red border border-brand-red/20 mb-6 shadow-xs animate-in fade-in duration-300">
-                <span className="w-2 h-2 rounded-full bg-brand-red animate-pulse"></span>
-                <span>{COMPANY_INFO.tagline}</span>
-              </div>
-
-              {/* Headline */}
-              <h1 className="text-4xl sm:text-6xl lg:text-7xl font-extrabold text-brand-charcoal tracking-tight leading-[1.1]">
-                Transforming Healthcare{" "}
-                <span className="text-brand-red relative inline-block">
-                  Through Technology.
-                  <span className="absolute bottom-1 left-0 w-full h-2 bg-brand-red/10 -z-10 rounded"></span>
-                </span>
-              </h1>
-
-              {/* Subheading */}
-              <p className="text-base sm:text-lg lg:text-xl text-brand-charcoal/80 mt-6 leading-relaxed max-w-3xl mx-auto">
-                {COMPANY_INFO.heroSubheading}
-              </p>
-
-              {/* CTAs */}
-              <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
-                <a
-                  href="#services"
-                  className="px-7 py-3.5 rounded-2xl bg-brand-red hover:bg-brand-darkred text-white text-sm sm:text-base font-bold shadow-lg shadow-brand-red/25 hover:shadow-brand-red/40 transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0 flex items-center gap-2"
-                >
-                  <span>Explore Our Solutions</span>
-                  <ArrowRight className="w-4 h-4" />
-                </a>
-
-                <button
-                  type="button"
-                  onClick={() => setConsultModalOpen(true)}
-                  className="px-7 py-3.5 rounded-2xl bg-white hover:bg-brand-lightgrey text-brand-charcoal border border-brand-border text-sm sm:text-base font-bold shadow-sm transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0 flex items-center gap-2"
-                >
-                  <Calendar className="w-4 h-4 text-brand-red" />
-                  <span>Book a Free Consultation</span>
-                </button>
-              </div>
-
-              {/* Live Simulator Pill */}
-              <div className="mt-6 flex items-center justify-center gap-2 text-xs text-brand-muted">
-                <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-                <span>Want to test the software right away?</span>
-                <Link href="/demo" className="font-bold text-brand-red hover:underline flex items-center gap-1">
-                  Launch Interactive CMS Demo &rarr;
-                </Link>
-              </div>
+    <div className="premium-site">
+      <a className="skip-link" href="#main-content">Skip to content</a>
+      <Navbar onOpenConsultation={() => setConsultation("Doctor Website")} />
+      <main id="main-content">
+        <section className="premium-hero">
+          <div className="site-container hero-layout">
+            <div className="hero-copy">
+              <div className="eyebrow"><span className="eyebrow-mark"><Plus size={14} aria-hidden="true" /></span> A thoughtful partner for your practice</div>
+              <h1>You care for people.<br />We care for your<br /><span className="editorial-accent">digital practice.</span></h1>
+              <p>Exceptional doctor portfolios. Intuitive clinic software. Thoughtfully designed to reflect your expertise and simplify your everyday.</p>
+              <div className="hero-actions"><button type="button" className="premium-button button-teal" onClick={() => setConsultation("Doctor Website")}>Let’s build your practice</button><Link href="/demo" className="premium-button button-outline">Explore clinic demo</Link></div>
+              <div className="hero-footnote"><Check size={16} aria-hidden="true" /><span>A conversation first. A clear plan next.</span></div>
             </div>
+            <HeroVisual />
+          </div>
+        </section>
+        <section className="practice-strip" aria-label="Our focus"><div className="site-container"><span>Healthcare is our focus.<br /><strong>Your practice is our priority.</strong></span><div><Stethoscope aria-hidden="true" /> Independent doctors</div><div><Plus aria-hidden="true" /> Specialist practices</div><div><Layers3 aria-hidden="true" /> Growing clinics</div></div></section>
 
-            {/* Interactive Hero Visual (Laptop with Clinical Dashboard + Mobile App) */}
-            <div className="mt-14 sm:mt-16">
-              <HeroVisual />
-            </div>
+        <section id="solutions" className="section-space site-container">
+          <div className="section-heading"><div><span className="eyebrow">Two solutions. One thoughtful partner.</span><h2>A better presence.<br />A smoother practice.</h2></div><p>Make it easier for patients to find you.<br className="desktop-break" /> Make it simpler for your team to care for them.</p></div>
+          <div className="solution-grid">
+            <article className="solution-card portfolio-solution"><div className="solution-icon"><Globe2 aria-hidden="true" /></div><span className="eyebrow">FOR YOUR PROFESSIONAL PRESENCE</span><h3>A portfolio worthy<br />of your expertise.</h3><p>A considered, personal website that helps patients understand who you are, how you care, and where to find you.</p><ul className="feature-list"><li><Check aria-hidden="true" /> Your qualifications, specialty, and story</li><li><Check aria-hidden="true" /> Clinic locations and consultation timings</li><li><Check aria-hidden="true" /> Mobile-friendly appointment enquiries</li></ul><Link href="/services/doctor-website-development" className="premium-button button-outline">Discover doctor portfolios</Link><div className="solution-bottom"><MonitorSmartphone aria-hidden="true" /><span>Your own identity. On every screen.</span></div></article>
+            <article className="solution-card clinic-solution"><div className="solution-icon"><ClipboardList aria-hidden="true" /></div><span className="eyebrow">FOR YOUR EVERYDAY OPERATIONS</span><h3>Less administration.<br />More room for care.</h3><p>Bring your daily clinic workflows into one considered workspace, shaped around your team and your practice.</p><ul className="feature-list"><li><Check aria-hidden="true" /> Appointments and reception queues</li><li><Check aria-hidden="true" /> Patient records and prescription workflows</li><li><Check aria-hidden="true" /> Billing and practice administration</li></ul><Link href="/services/clinical-management-system" className="premium-button button-white">Discover clinic software</Link><div className="solution-bottom"><CalendarDays aria-hidden="true" /><span>From the first appointment to the follow-up.</span></div></article>
           </div>
         </section>
 
+        <section className="care-section"><div className="site-container care-layout"><div><span className="eyebrow">The details make the difference</span><h2>Professional by design.<br /><span className="editorial-accent">Personal by approach.</span></h2><p>Healthcare technology should feel clear, considered, and easy to use. That starts with understanding the people on both sides of the screen.</p><Link href="/about" className="text-link">Meet your technology partner</Link></div><div className="principle-list">{[
+          { icon: Stethoscope, title: "Your specialty comes first", text: "Your website should reflect your practice and explain your expertise in language patients understand." },
+          { icon: MonitorSmartphone, title: "Clarity on every screen", text: "Readable layouts, simple navigation, and considered mobile experiences help people find what they need." },
+          { icon: HeartHandshake, title: "Clear expectations, from day one", text: "Agree the scope, ownership, handover, and support arrangements before your project begins." },
+        ].map(item => <div className="principle" key={item.title}><item.icon aria-hidden="true" /><div><h3>{item.title}</h3><p>{item.text}</p></div></div>)}</div></div></section>
 
-        {/* =========================================================================
-            2. TRUST & EXPERTISE SECTION
-        ========================================================================= */}
-        <section className="py-20 bg-white border-b border-brand-border/60">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="text-center max-w-3xl mx-auto mb-14">
-              <span className="text-xs font-bold uppercase tracking-wider text-brand-red">
-                Demonstrated Engineering Capabilities
-              </span>
-              <h2 className="text-3xl sm:text-4xl font-extrabold text-brand-charcoal tracking-tight mt-1">
-                Four Pillars of HealthTech Excellence
-              </h2>
-              <p className="text-sm sm:text-base text-brand-muted mt-2.5">
-                Purpose-built software and web solutions engineered for doctors, polyclinics, hospitals, and clinical investigators.
-              </p>
-            </div>
+        <section id="approach" className="section-space site-container"><div className="section-heading"><div><span className="eyebrow">A clear path forward</span><h2>Good work starts<br />with understanding.</h2></div><p>From the first conversation to launch,<br className="desktop-break" /> a process you can be part of.</p></div><div className="process-grid">{steps.map(step => <article key={step.title}><div className="process-icon"><step.icon aria-hidden="true" /></div><h3>{step.title}</h3><p>{step.copy}</p></article>)}</div></section>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">
-              {CAPABILITY_HIGHLIGHTS.map((cap, idx) => {
-                const Icon = getCapabilityIcon(cap.icon);
-                return (
-                  <div
-                    key={idx}
-                    className="p-6 sm:p-7 rounded-3xl bg-brand-lightgrey/60 border border-brand-border/70 hover:border-brand-red/30 hover:bg-white hover:shadow-card transition-all duration-300 flex flex-col justify-between"
-                  >
-                    <div>
-                      <div className="w-12 h-12 rounded-2xl bg-brand-softred text-brand-red flex items-center justify-center mb-5">
-                        <Icon className="w-6 h-6" />
-                      </div>
-                      <h3 className="text-lg font-bold text-brand-charcoal tracking-tight">
-                        {cap.title}
-                      </h3>
-                      <p className="text-xs sm:text-sm text-brand-muted mt-2 leading-relaxed">
-                        {cap.description}
-                      </p>
-                    </div>
+        <section className="faq-section site-container"><div><span className="eyebrow">Before we begin</span><h2>A little more clarity.</h2><p>Have something else in mind?</p><button type="button" className="text-link" onClick={() => setConsultation("Other Healthcare IT Services")}>Talk it through with us</button></div><div className="faq-list">{questions.map(item => <details key={item.question}><summary>{item.question}<Plus size={18} aria-hidden="true" /></summary><p>{item.answer}</p></details>)}</div></section>
 
-                    <div className="mt-5 pt-4 border-t border-brand-border/40 space-y-1.5">
-                      {cap.highlights.map((h, i) => (
-                        <div key={i} className="flex items-center gap-1.5 text-xs text-brand-charcoal/90">
-                          <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
-                          <span>{h}</span>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
-          </div>
-        </section>
-
-
-        {/* =========================================================================
-            3. OUR SERVICES SECTION
-        ========================================================================= */}
-        <section id="services" className="py-20 bg-[#FBFBFC] border-b border-brand-border/60">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
-              <div className="max-w-2xl">
-                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-brand-softred text-brand-red mb-3">
-                  <Stethoscope className="w-3.5 h-3.5" />
-                  End-to-End Capabilities
-                </div>
-                <h2 className="text-3xl sm:text-4xl font-extrabold text-brand-charcoal tracking-tight">
-                  Comprehensive Healthcare Technology Services
-                </h2>
-                <p className="text-sm sm:text-base text-brand-muted mt-2.5 leading-relaxed">
-                  Every service is architected around real clinical workflows, patient privacy guidelines, and seamless administrative interoperability.
-                </p>
-              </div>
-
-              <div>
-                <Link
-                  href="/services"
-                  className="inline-flex items-center gap-1.5 text-sm font-bold text-brand-red hover:underline"
-                >
-                  <span>Explore Full Service Specifications</span>
-                  <ArrowRight className="w-4 h-4" />
-                </Link>
-              </div>
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-              {SERVICES.map((service) => (
-                <ServiceCard key={service.id} service={service} />
-              ))}
-            </div>
-          </div>
-        </section>
-
-
-        {/* =========================================================================
-            4. PRODUCTS & SOLUTIONS SHOWCASE
-        ========================================================================= */}
-        <section id="products" className="py-20 bg-white">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="text-center max-w-3xl mx-auto mb-16">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-brand-softred text-brand-red mb-3">
-                <Sparkles className="w-3.5 h-3.5" />
-                Proprietary Platforms
-              </div>
-              <h2 className="text-3xl sm:text-4xl font-extrabold text-brand-charcoal tracking-tight">
-                MedsTech Product Families
-              </h2>
-              <p className="text-sm sm:text-base text-brand-muted mt-2.5 leading-relaxed">
-                Scalable, modular platforms ready for clinical deployment, custom branding, and institutional integration.
-              </p>
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-              {PRODUCTS.map((prod) => (
-                <ProductCard
-                  key={prod.id}
-                  product={prod}
-                  onRequestDemo={handleOpenDemo}
-                />
-              ))}
-            </div>
-
-            {/* Live Simulator Banner */}
-            <div className="mt-12 p-6 sm:p-8 rounded-3xl bg-brand-lightgrey border border-brand-border flex flex-col sm:flex-row items-center justify-between gap-6">
-              <div className="flex items-center gap-4">
-                <div className="w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-800 flex items-center justify-center shrink-0">
-                  <PlayCircle className="w-6 h-6" />
-                </div>
-                <div>
-                  <h4 className="text-base font-extrabold text-brand-charcoal">
-                    Test the Live Clinical & Hospital Simulator
-                  </h4>
-                  <p className="text-xs text-brand-muted mt-0.5">
-                    Experience doctor prescription drafting, token queuing, and hospital bed management in our interactive demo sandbox.
-                  </p>
-                </div>
-              </div>
-              <Link
-                href="/demo"
-                className="px-5 py-2.5 rounded-xl bg-brand-charcoal text-white text-xs sm:text-sm font-semibold hover:bg-brand-darker transition-colors shrink-0"
-              >
-                Launch Sandbox &rarr;
-              </Link>
-            </div>
-          </div>
-        </section>
-
-
-        {/* =========================================================================
-            5. WHY CHOOSE MEDSTECH
-        ========================================================================= */}
-        <WhyChooseUs />
-
-
-        {/* =========================================================================
-            6. OUR DEVELOPMENT PROCESS (TIMELINE)
-        ========================================================================= */}
-        <ProcessTimeline />
-
-
-        {/* =========================================================================
-            7. PORTFOLIO & CASE STUDIES
-        ========================================================================= */}
-        <PortfolioGrid />
-
-
-        {/* =========================================================================
-            8. ABOUT MEDSTECH (OVERVIEW & VALUES)
-        ========================================================================= */}
-        <section id="about" className="py-20 bg-white border-t border-brand-border/60">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-              <div className="lg:col-span-6 space-y-5">
-                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-brand-softred text-brand-red">
-                  <Building2 className="w-3.5 h-3.5" />
-                  About MedsTech
-                </div>
-                <h2 className="text-3xl sm:text-4xl font-extrabold text-brand-charcoal tracking-tight">
-                  Bridging Healthcare and Technology.
-                </h2>
-                <p className="text-sm sm:text-base text-brand-charcoal/80 leading-relaxed">
-                  {COMPANY_INFO.aboutDescription}
-                </p>
-
-                {/* Vision & Mission inline */}
-                <div className="space-y-3 pt-2">
-                  <div className="p-4 rounded-2xl bg-brand-lightgrey border border-brand-border/50">
-                    <span className="text-[11px] font-bold uppercase tracking-wider text-brand-red block mb-1">
-                      Our Vision
-                    </span>
-                    <p className="text-xs text-brand-charcoal italic">
-                      &ldquo;{COMPANY_INFO.vision}&rdquo;
-                    </p>
-                  </div>
-
-                  <div className="p-4 rounded-2xl bg-brand-softred/40 border border-brand-red/20">
-                    <span className="text-[11px] font-bold uppercase tracking-wider text-brand-red block mb-1">
-                      Our Mission
-                    </span>
-                    <p className="text-xs text-brand-charcoal italic">
-                      &ldquo;{COMPANY_INFO.mission}&rdquo;
-                    </p>
-                  </div>
-                </div>
-
-                <div className="pt-2">
-                  <Link
-                    href="/about"
-                    className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-brand-red hover:underline"
-                  >
-                    <span>Read Full Company Story, Leadership & Milestones</span>
-                    <ArrowRight className="w-4 h-4" />
-                  </Link>
-                </div>
-              </div>
-
-              {/* Core Values 2x2 Grid */}
-              <div className="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
-                {CORE_VALUES.map((val, idx) => {
-                  const Icon = getValueIcon(val.icon);
-                  return (
-                    <div
-                      key={idx}
-                      className="p-6 rounded-3xl bg-[#FBFBFC] border border-brand-border/70 hover:border-brand-red/30 transition-all flex flex-col justify-between"
-                    >
-                      <div>
-                        <div className="w-10 h-10 rounded-xl bg-brand-softred text-brand-red flex items-center justify-center mb-4">
-                          <Icon className="w-5 h-5" />
-                        </div>
-                        <h4 className="font-extrabold text-brand-charcoal text-sm mb-1.5">
-                          {val.title}
-                        </h4>
-                        <p className="text-xs text-brand-muted leading-relaxed">
-                          {val.description}
-                        </p>
-                      </div>
-                    </div>
-                  );
-                })}
-              </div>
-            </div>
-          </div>
-        </section>
-
-
-        {/* =========================================================================
-            9. CONTACT & BUSINESS ENQUIRY
-        ========================================================================= */}
-        <ContactForm onOpenConsultation={() => setConsultModalOpen(true)} />
+        <section className="site-container closing-section"><div className="closing-card"><div><span className="eyebrow">Your next chapter starts here</span><h2>Let’s build something<br /><span className="editorial-accent">worthy of your practice.</span></h2><p>Tell us where you are today, and where you want to go.</p></div><div><button type="button" className="premium-button button-white" onClick={() => setConsultation("Doctor Website")}>Start a conversation</button><span className="closing-note">Doctor portfolio or clinic software.<br />We’ll find the right place to start.</span></div></div></section>
       </main>
-
-      {/* Footer */}
       <Footer />
-
-      {/* Shared Modals */}
-      <ConsultationModal
-        isOpen={consultModalOpen}
-        onClose={() => setConsultModalOpen(false)}
-      />
-      <RequestDemoModal
-        isOpen={demoModalOpen}
-        onClose={() => setDemoModalOpen(false)}
-        productName={selectedDemoProduct}
-      />
+      <ConsultationModal isOpen={consultation !== null} onClose={() => setConsultation(null)} defaultService={consultation ?? undefined} />
     </div>
   );
 }

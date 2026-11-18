@@ -1,8 +1,7 @@
 "use client";
 
-import React, { useState } from "react";
-import { X, Calendar, Clock, CheckCircle2, AlertCircle, Loader2, Sparkles } from "lucide-react";
-import { COMPANY_INFO } from "@/lib/data";
+import React, { useEffect, useRef, useState } from "react";
+import { X, Calendar, CheckCircle2, AlertCircle, Loader2 } from "lucide-react";
 
 interface ConsultationModalProps {
   isOpen: boolean;
@@ -17,12 +16,35 @@ export default function ConsultationModal({ isOpen, onClose, defaultService }: C
   const [organization, setOrganization] = useState("");
   const [service, setService] = useState(defaultService || "Doctor Website");
   const [scheduledDate, setScheduledDate] = useState("");
-  const [scheduledTime, setScheduledTime] = useState("11:00 AM");
+  const [scheduledTime, setScheduledTime] = useState("10:00 AM");
   const [notes, setNotes] = useState("");
   
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [errorMsg, setErrorMsg] = useState("");
+
+  const dialogRef = useRef<HTMLDialogElement>(null);
+
+  useEffect(() => {
+    if (defaultService) setService(defaultService);
+  }, [defaultService]);
+
+  useEffect(() => {
+    if (!isOpen) return;
+    const dialog = dialogRef.current;
+    const opener = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    const previousOverflow = document.body.style.overflow;
+    setIsSubmitted(false);
+    setErrorMsg("");
+    dialog?.showModal();
+    dialog?.querySelector<HTMLInputElement>('input')?.focus();
+    document.body.style.overflow = "hidden";
+    return () => {
+      dialog?.close();
+      document.body.style.overflow = previousOverflow;
+      opener?.focus();
+    };
+  }, [isOpen]);
 
   if (!isOpen) return null;
 
@@ -50,7 +72,7 @@ export default function ConsultationModal({ isOpen, onClose, defaultService }: C
 
       const data = await res.json();
       if (!res.ok || !data.success) {
-        throw new Error(data.error || "Failed to schedule consultation.");
+        throw new Error(data.error || "Unable to send your request. Please try again.");
       }
 
       setIsSubmitted(true);
@@ -72,11 +94,9 @@ export default function ConsultationModal({ isOpen, onClose, defaultService }: C
   };
 
   return (
-    <div className="fixed inset-0 z-50 overflow-y-auto bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <dialog ref={dialogRef} aria-labelledby="consultation-title" onCancel={(event) => { event.preventDefault(); onClose(); }} className="consultation-dialog m-auto w-[calc(100%-2rem)] max-w-xl max-h-[90dvh] overflow-y-auto rounded-2xl p-0 bg-white shadow-2xl backdrop:bg-black/60 backdrop:backdrop-blur-sm">
       <div 
         className="relative bg-white rounded-3xl max-w-xl w-full p-6 sm:p-8 shadow-2xl border border-brand-border/80 animate-in fade-in zoom-in-95 duration-200"
-        role="dialog"
-        aria-modal="true"
       >
         {/* Close Button */}
         <button
@@ -92,9 +112,9 @@ export default function ConsultationModal({ isOpen, onClose, defaultService }: C
             <div className="w-16 h-16 rounded-full bg-emerald-100 text-emerald-600 mx-auto flex items-center justify-center">
               <CheckCircle2 className="w-9 h-9" />
             </div>
-            <h3 className="text-2xl font-bold text-brand-charcoal">Consultation Requested!</h3>
+            <h3 id="consultation-title" tabIndex={-1} ref={(node) => node?.focus()} className="text-2xl font-bold text-brand-charcoal">Request received</h3>
             <p className="text-sm text-brand-muted max-w-md mx-auto leading-relaxed">
-              Thank you, <span className="font-semibold text-brand-charcoal">{fullName}</span>. Our healthcare engineering specialist will review your request and send a Google Meet / calendar invitation to <span className="font-semibold text-brand-charcoal">{email}</span>.
+              Thank you, <span className="font-semibold text-brand-charcoal">{fullName}</span>. Your request has been saved for our team to review. You provided <span className="font-semibold text-brand-charcoal">{email}</span> as your contact email. Your preferred time is not yet confirmed.
             </p>
             <div className="bg-brand-lightgrey rounded-xl p-4 text-xs text-brand-charcoal text-left max-w-sm mx-auto space-y-1">
               <div className="font-bold text-brand-red">Summary:</div>
@@ -113,24 +133,22 @@ export default function ConsultationModal({ isOpen, onClose, defaultService }: C
           </div>
         ) : (
           <div>
-            <div className="flex items-center gap-2 mb-2">
+            <div className="flex items-center gap-2 mb-3 pr-8">
               <span className="px-2.5 py-1 rounded-full text-xs font-bold bg-brand-softred text-brand-red">
-                Complimentary 1-on-1 Session
+                Let’s talk about your practice
               </span>
-              <span className="text-xs text-brand-muted flex items-center gap-1">
-                <Sparkles className="w-3.5 h-3.5 text-brand-red" /> 30-Min Technical Discovery
-              </span>
+
             </div>
 
-            <h3 className="text-2xl font-extrabold text-brand-charcoal tracking-tight">
-              Book a Free HealthTech Consultation
+            <h3 id="consultation-title" className="text-2xl font-semibold text-brand-charcoal tracking-tight pr-8">
+              Your practice. Your next step.
             </h3>
             <p className="text-xs sm:text-sm text-brand-muted mt-1 leading-relaxed">
-              Discuss your clinical workflows, website needs, or custom software requirements directly with our healthcare technology specialists.
+              Tell us what you have in mind. We’ll use your contact details to follow up about your project.
             </p>
 
             {errorMsg && (
-              <div className="mt-4 p-3 rounded-xl bg-red-50 border border-red-200 text-xs text-red-700 flex items-center gap-2">
+              <div role="alert" className="mt-4 p-3 rounded-xl bg-red-50 border border-red-200 text-xs text-red-700 flex items-center gap-2">
                 <AlertCircle className="w-4 h-4 shrink-0" />
                 <span>{errorMsg}</span>
               </div>
@@ -139,10 +157,10 @@ export default function ConsultationModal({ isOpen, onClose, defaultService }: C
             <form onSubmit={handleSubmit} className="mt-5 space-y-3.5 text-left">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs font-semibold text-brand-charcoal mb-1">
+                  <label htmlFor="consultation-fullName" className="block text-xs font-semibold text-brand-charcoal mb-1">
                     Your Full Name *
                   </label>
-                  <input
+                  <input id="consultation-fullName" name="fullName"
                     type="text"
                     required
                     value={fullName}
@@ -152,10 +170,10 @@ export default function ConsultationModal({ isOpen, onClose, defaultService }: C
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold text-brand-charcoal mb-1">
+                  <label htmlFor="consultation-organization" className="block text-xs font-semibold text-brand-charcoal mb-1">
                     Clinic / Hospital / Organization
                   </label>
-                  <input
+                  <input id="consultation-organization" name="organization"
                     type="text"
                     value={organization}
                     onChange={(e) => setOrganization(e.target.value)}
@@ -167,10 +185,10 @@ export default function ConsultationModal({ isOpen, onClose, defaultService }: C
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs font-semibold text-brand-charcoal mb-1">
+                  <label htmlFor="consultation-email" className="block text-xs font-semibold text-brand-charcoal mb-1">
                     Work Email *
                   </label>
-                  <input
+                  <input id="consultation-email" name="email"
                     type="email"
                     required
                     value={email}
@@ -180,10 +198,10 @@ export default function ConsultationModal({ isOpen, onClose, defaultService }: C
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold text-brand-charcoal mb-1">
+                  <label htmlFor="consultation-phone" className="block text-xs font-semibold text-brand-charcoal mb-1">
                     Phone / WhatsApp Number *
                   </label>
-                  <input
+                  <input id="consultation-phone" name="phone"
                     type="tel"
                     required
                     value={phone}
@@ -195,10 +213,10 @@ export default function ConsultationModal({ isOpen, onClose, defaultService }: C
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-brand-charcoal mb-1">
+                <label htmlFor="consultation-service" className="block text-xs font-semibold text-brand-charcoal mb-1">
                   Service of Interest *
                 </label>
-                <select
+                <select id="consultation-service" name="service"
                   value={service}
                   onChange={(e) => setService(e.target.value)}
                   className="w-full px-3.5 py-2.5 rounded-xl border border-brand-border text-xs sm:text-sm bg-white focus:outline-none focus:ring-2 focus:ring-brand-red/30 focus:border-brand-red transition-all"
@@ -217,10 +235,10 @@ export default function ConsultationModal({ isOpen, onClose, defaultService }: C
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs font-semibold text-brand-charcoal mb-1">
+                  <label htmlFor="consultation-scheduledDate" className="block text-xs font-semibold text-brand-charcoal mb-1">
                     Preferred Date
                   </label>
-                  <input
+                  <input id="consultation-scheduledDate" name="scheduledDate"
                     type="date"
                     value={scheduledDate}
                     onChange={(e) => setScheduledDate(e.target.value)}
@@ -228,10 +246,10 @@ export default function ConsultationModal({ isOpen, onClose, defaultService }: C
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold text-brand-charcoal mb-1">
-                    Preferred Time Slot
+                  <label htmlFor="consultation-scheduledTime" className="block text-xs font-semibold text-brand-charcoal mb-1">
+                    Preferred Time (IST)
                   </label>
-                  <select
+                  <select id="consultation-scheduledTime" name="scheduledTime"
                     value={scheduledTime}
                     onChange={(e) => setScheduledTime(e.target.value)}
                     className="w-full px-3.5 py-2 rounded-xl border border-brand-border text-xs bg-white focus:outline-none focus:ring-2 focus:ring-brand-red/30 focus:border-brand-red transition-all"
@@ -246,10 +264,10 @@ export default function ConsultationModal({ isOpen, onClose, defaultService }: C
               </div>
 
               <div>
-                <label className="block text-xs font-semibold text-brand-charcoal mb-1">
+                <label htmlFor="consultation-notes" className="block text-xs font-semibold text-brand-charcoal mb-1">
                   Brief Requirements / Notes (Optional)
                 </label>
-                <textarea
+                <textarea id="consultation-notes" name="notes"
                   rows={2}
                   value={notes}
                   onChange={(e) => setNotes(e.target.value)}
@@ -258,6 +276,7 @@ export default function ConsultationModal({ isOpen, onClose, defaultService }: C
                 ></textarea>
               </div>
 
+              <p className="text-xs text-brand-muted leading-relaxed">Please share business requirements only. Do not include patient records or medical information.</p>
               <div className="pt-2">
                 <button
                   type="submit"
@@ -267,12 +286,12 @@ export default function ConsultationModal({ isOpen, onClose, defaultService }: C
                   {isSubmitting ? (
                     <>
                       <Loader2 className="w-4 h-4 animate-spin" />
-                      <span>Confirming Slot...</span>
+                      <span>Sending request...</span>
                     </>
                   ) : (
                     <>
                       <Calendar className="w-4 h-4" />
-                      <span>Confirm Free Consultation</span>
+                      <span>Send consultation request</span>
                     </>
                   )}
                 </button>
@@ -281,6 +300,6 @@ export default function ConsultationModal({ isOpen, onClose, defaultService }: C
           </div>
         )}
       </div>
-    </div>
+    </dialog>
   );
 }
