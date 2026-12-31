@@ -7,9 +7,10 @@ interface ConsultationModalProps {
   isOpen: boolean;
   onClose: () => void;
   defaultService?: string;
+  essentialOnly?: boolean;
 }
 
-export default function ConsultationModal({ isOpen, onClose, defaultService }: ConsultationModalProps) {
+export default function ConsultationModal({ isOpen, onClose, defaultService, essentialOnly = false }: ConsultationModalProps) {
   const [fullName, setFullName] = useState("");
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
@@ -63,8 +64,8 @@ export default function ConsultationModal({ isOpen, onClose, defaultService }: C
           phone,
           organization,
           service,
-          scheduledDate,
-          scheduledTime,
+          scheduledDate: essentialOnly ? undefined : scheduledDate,
+          scheduledTime: essentialOnly ? undefined : scheduledTime,
           notes,
           type: "consultation",
         }),
@@ -114,12 +115,12 @@ export default function ConsultationModal({ isOpen, onClose, defaultService }: C
             </div>
             <h3 id="consultation-title" tabIndex={-1} ref={(node) => node?.focus()} className="text-2xl font-bold text-brand-charcoal">Request received</h3>
             <p className="text-sm text-brand-muted max-w-md mx-auto leading-relaxed">
-              Thank you, <span className="font-semibold text-brand-charcoal">{fullName}</span>. Your request has been saved for our team to review. You provided <span className="font-semibold text-brand-charcoal">{email}</span> as your contact email. Your preferred time is not yet confirmed.
+              Thank you, <span className="font-semibold text-brand-charcoal">{fullName}</span>. Your request has been saved for our team to review. We’ll follow up at <span className="font-semibold text-brand-charcoal">{email}</span>.{!essentialOnly && " Your preferred time is not yet confirmed."}
             </p>
             <div className="bg-brand-lightgrey rounded-xl p-4 text-xs text-brand-charcoal text-left max-w-sm mx-auto space-y-1">
               <div className="font-bold text-brand-red">Summary:</div>
               <div>Service: {service}</div>
-              {scheduledDate && <div>Preferred Date: {scheduledDate} at {scheduledTime}</div>}
+              {!essentialOnly && scheduledDate && <div>Preferred Date: {scheduledDate} at {scheduledTime}</div>}
               <div>Organization: {organization || "Individual Practitioner"}</div>
             </div>
             <div className="pt-4">
@@ -133,15 +134,8 @@ export default function ConsultationModal({ isOpen, onClose, defaultService }: C
           </div>
         ) : (
           <div>
-            <div className="flex items-center gap-2 mb-3 pr-8">
-              <span className="px-2.5 py-1 rounded-full text-xs font-bold bg-brand-softred text-brand-red">
-                Let’s talk about your practice
-              </span>
-
-            </div>
-
             <h3 id="consultation-title" className="text-2xl font-semibold text-brand-charcoal tracking-tight pr-8">
-              Your practice. Your next step.
+              Discuss your project
             </h3>
             <p className="text-xs sm:text-sm text-brand-muted mt-1 leading-relaxed">
               Tell us what you have in mind. We’ll use your contact details to follow up about your project.
@@ -171,7 +165,7 @@ export default function ConsultationModal({ isOpen, onClose, defaultService }: C
                 </div>
                 <div>
                   <label htmlFor="consultation-organization" className="block text-xs font-semibold text-brand-charcoal mb-1">
-                    Clinic / Hospital / Organization
+                    {essentialOnly ? "Clinic name (optional)" : "Clinic / Hospital / Organization"}
                   </label>
                   <input id="consultation-organization" name="organization"
                     type="text"
@@ -221,19 +215,21 @@ export default function ConsultationModal({ isOpen, onClose, defaultService }: C
                   onChange={(e) => setService(e.target.value)}
                   className="w-full px-3.5 py-2.5 rounded-xl border border-brand-border text-xs sm:text-sm bg-white focus:outline-none focus:ring-2 focus:ring-brand-red/30 focus:border-brand-red transition-all"
                 >
-                  <option value="Doctor Website">Doctor Website Development</option>
-                  <option value="Clinical Management System">Clinical Management System (CMS)</option>
+                  <option value="Doctor Website">Doctor portfolio website</option>
+                  <option value="Clinical Management System">Clinic management software</option>
+                  {!essentialOnly && <>
                   <option value="Hospital Management System">Hospital Management System (HMS)</option>
                   <option value="Customized Website">Customized Healthcare Website</option>
                   <option value="Android Application">Android Mobile Application</option>
                   <option value="iOS Application">iOS Mobile Application</option>
                   <option value="R&D Project">Research & Development (AI / Imaging)</option>
                   <option value="Healthcare Digital Transformation">Healthcare Digital Transformation</option>
-                  <option value="Other Healthcare IT Services">Other Healthcare IT Services</option>
+                  </>}
+                  <option value="Other Healthcare IT Services">{essentialOnly ? "Help me choose" : "Other Healthcare IT Services"}</option>
                 </select>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              {!essentialOnly && <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
                   <label htmlFor="consultation-scheduledDate" className="block text-xs font-semibold text-brand-charcoal mb-1">
                     Preferred Date
@@ -261,11 +257,11 @@ export default function ConsultationModal({ isOpen, onClose, defaultService }: C
                     <option value="06:00 PM">06:00 PM - 07:00 PM</option>
                   </select>
                 </div>
-              </div>
+              </div>}
 
               <div>
                 <label htmlFor="consultation-notes" className="block text-xs font-semibold text-brand-charcoal mb-1">
-                  Brief Requirements / Notes (Optional)
+                  What do you need? (optional)
                 </label>
                 <textarea id="consultation-notes" name="notes"
                   rows={2}
@@ -291,7 +287,7 @@ export default function ConsultationModal({ isOpen, onClose, defaultService }: C
                   ) : (
                     <>
                       <Calendar className="w-4 h-4" />
-                      <span>Send consultation request</span>
+                      <span>Send enquiry</span>
                     </>
                   )}
                 </button>

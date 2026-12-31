@@ -4,6 +4,8 @@ import React, { useState } from "react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import ConsultationModal from "@/components/ConsultationModal";
+import ProcessTimeline from "@/components/ProcessTimeline";
+import WhyChooseUs from "@/components/WhyChooseUs";
 import { 
   COMPANY_INFO, 
   CORE_VALUES, 
@@ -107,6 +109,17 @@ export default function AboutPage() {
             </div>
           </div>
         </section>
+
+        <div className="site-container space-y-3 py-8">
+          <details className="rounded-xl border border-brand-border px-4 sm:px-6">
+            <summary className="cursor-pointer py-4 font-medium text-brand-red hover:underline">Why MedsTech</summary>
+            <WhyChooseUs />
+          </details>
+          <details className="rounded-xl border border-brand-border px-4 sm:px-6">
+            <summary className="cursor-pointer py-4 font-medium text-brand-red hover:underline">How we work</summary>
+            <ProcessTimeline />
+          </details>
+        </div>
 
         {/* Core Values */}
         <section className="py-16 bg-brand-lightgrey/60 border-y border-brand-border/60">

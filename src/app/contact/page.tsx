@@ -1,11 +1,10 @@
 "use client";
 
-import React, { useState } from "react";
+import { useState } from "react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import ContactForm from "@/components/ContactForm";
 import ConsultationModal from "@/components/ConsultationModal";
-import { MessageSquare } from "lucide-react";
 
 export default function ContactPage() {
   const [consultModalOpen, setConsultModalOpen] = useState(false);
@@ -14,7 +13,7 @@ export default function ContactPage() {
     <div className="min-h-screen bg-white flex flex-col justify-between">
       <Navbar onOpenConsultation={() => setConsultModalOpen(true)} />
 
-      <main className="pb-16">
+      <main className="flex-1">
         <ContactForm onOpenConsultation={() => setConsultModalOpen(true)} />
       </main>
 
