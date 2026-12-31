@@ -94,7 +94,11 @@ export default function ContactForm({ onOpenConsultation, defaultService }: Cont
           <ul className="space-y-4 text-sm leading-relaxed text-brand-muted">
             <li className="flex items-start gap-3">
               <Phone size={18} className="mt-0.5 shrink-0 text-brand-red" aria-hidden="true" />
-              <a href={`tel:${COMPANY_INFO.phone}`} className="hover:underline">{COMPANY_INFO.phone}</a>
+              <div className="flex flex-wrap gap-x-4 gap-y-1">
+                {COMPANY_INFO.phones.map((phone) => (
+                  <a key={phone} href={`tel:+91${phone}`} className="whitespace-nowrap hover:underline">+91 {phone}</a>
+                ))}
+              </div>
             </li>
             <li className="flex items-start gap-3">
               <Mail size={18} className="mt-0.5 shrink-0 text-brand-red" aria-hidden="true" />
@@ -120,7 +124,7 @@ export default function ContactForm({ onOpenConsultation, defaultService }: Cont
             </li>
           </ul>
           <div className="mt-5 flex flex-wrap gap-x-5 gap-y-2">
-            <a href={`https://wa.me/${COMPANY_INFO.whatsapp}`} target="_blank" rel="noopener noreferrer" className="text-link">WhatsApp us</a>
+            <a href={`https://wa.me/91${COMPANY_INFO.phones[0]}`} target="_blank" rel="noopener noreferrer" className="text-link">WhatsApp us</a>
             {onOpenConsultation && <button type="button" onClick={onOpenConsultation} className="text-link">Request a call</button>}
           </div>
         </div>

@@ -60,9 +60,8 @@ export const COMPANY_INFO = {
   aboutDescription:
     "MedsTech is a healthcare technology company focused on doctor portfolio websites and clinic management software. We bring thoughtful design and practical software development together to help healthcare professionals present their expertise and organise their daily workflows.",
   email: "contact@medstech.in",
-  phone: "+91 98765 43210",
-  whatsapp: "919876543210",
-  address: "MedsTech Innovation Hub, Cyber Healthcare Tower, Sector 62, Bangalore & Noida, India",
+  phones: ["8018361100", "8018084672"],
+  address: "Plot No. 799(P), Shyampur, Near SUM Hospital, Bhubaneswar – 751003, Odisha, India",
   officeHours: "Monday – Saturday: 9:00 AM – 7:00 PM IST",
 };
 
