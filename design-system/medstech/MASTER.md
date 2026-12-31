@@ -1,7 +1,7 @@
 # MedsTech visual direction
 
 MedsTech focuses on doctor portfolio websites and clinic management software.
-The homepage includes capabilities, services, products, sample screens, the development process, portfolio, clients, company information, and the contact form. Keep headings and short summaries easy to scan. Open detailed features, specifications, values, and case studies on demand.
+The homepage introduces the six services and offers direct paths to the clinic demo and contact page. Products, portfolio work, and company information have dedicated pages. Feature lists and sample screens are available on the Products page, and the About page offers the development process on demand.
 
 ## Visual language
 

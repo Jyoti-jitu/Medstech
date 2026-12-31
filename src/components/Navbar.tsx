@@ -7,13 +7,10 @@ import { usePathname } from "next/navigation";
 import { Menu, X } from "lucide-react";
 
 const links = [
-  { label: "Home", href: "/" },
   { label: "Services", href: "/services" },
   { label: "Products", href: "/products" },
-  { label: "R&D", href: "/rd" },
   { label: "Portfolio", href: "/portfolio" },
   { label: "About", href: "/about" },
-  { label: "Contact", href: "/contact" },
 ];
 
 export default function Navbar({ onOpenConsultation }: { onOpenConsultation?: () => void }) {
@@ -49,6 +46,7 @@ export default function Navbar({ onOpenConsultation }: { onOpenConsultation?: ()
         <nav id="mobile-navigation" className="mobile-nav site-container" aria-label="Mobile navigation" hidden={!open}>
           {links.map(link => <Link key={link.href} href={link.href} onClick={() => setOpen(false)} aria-current={pathname === link.href ? "page" : undefined}>{link.label}</Link>)}
           <Link href="/demo" onClick={() => setOpen(false)}>Clinic demo</Link>
+          <Link href="/contact" onClick={() => setOpen(false)}>Contact</Link>
         </nav>
       </header>
       <div className="header-spacer" />

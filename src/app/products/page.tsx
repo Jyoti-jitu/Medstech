@@ -36,15 +36,6 @@ export default function ProductsPage() {
             <PlatformPreview />
           </div>
         </details>
-
-        <section className="mt-5 rounded-xl border border-brand-border bg-brand-lightgrey/50 p-5">
-          <h2 className="text-lg font-semibold">Custom deployments</h2>
-          <p className="mt-1 text-sm text-brand-muted">Discuss integrations with your billing tools, lab equipment, and existing software.</p>
-          <div className="mt-4 flex flex-wrap gap-2">
-            <button type="button" className="premium-button button-teal" onClick={() => setDemoProduct("MedsTech Hospital")}>Request a hospital demo</button>
-            <button type="button" className="premium-button button-outline" onClick={() => setConsultationOpen(true)}>Discuss your setup</button>
-          </div>
-        </section>
       </main>
 
       <Footer />

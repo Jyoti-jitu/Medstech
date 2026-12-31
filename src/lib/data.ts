@@ -4,7 +4,6 @@ export interface ServiceItem {
   number: string;
   title: string;
   shortTitle: string;
-  summary: string;
   shortDescription: string;
   heroTagline: string;
   fullDescription: string;
@@ -20,7 +19,6 @@ export interface ServiceItem {
 export interface ProductItem {
   id: string;
   name: string;
-  summary: string;
   tagline: string;
   category: string;
   overview: string;
@@ -108,9 +106,8 @@ export const SERVICES: ServiceItem[] = [
     shortTitle: "Doctor websites",
     badge: "Practitioner Identity",
     heroTagline: "Elevate your professional medical practice with an authoritative, high-converting digital presence.",
-    summary: "Share your profile, clinic hours, and booking options.",
     shortDescription:
-      "High-performance, professional websites tailored for physicians, surgeons, and specialists. Includes appointment booking, qualifications, verified patient feedback, and seamless WhatsApp integration.",
+      "Share your profile, clinic hours, and booking options.",
     fullDescription:
       "In modern medicine, your website is your digital clinic front. MedsTech develops bespoke, medically-grounded web solutions tailored to the exact specialty and clinical workflow of doctors. We ensure full HIPAA-conscious UX, fast mobile responsiveness, structured schema for local medical SEO, and instant appointment booking channels.",
     iconName: "UserCheck",
@@ -149,9 +146,8 @@ export const SERVICES: ServiceItem[] = [
     shortTitle: "Clinic management",
     badge: "Clinic Workflow",
     heroTagline: "Streamline consultations, patient records, digital prescriptions, and clinic billing in one unified platform.",
-    summary: "Manage appointments, patient records, prescriptions, and billing.",
     shortDescription:
-      "An advanced clinical management platform for solo doctors and group clinics. Automate patient registration, EMR, e-prescriptions, lab tests, and billing with role-based access.",
+      "Manage appointments, patient records, prescriptions, and billing.",
     fullDescription:
       "MedsTech CMS transforms daily clinical practice by eliminating paper clutter, reducing patient wait times, and consolidating records into an intuitive, secure interface. From fast one-click prescription generation with pre-populated drug databases to complete diagnosis and billing tracking, every screen is optimized for doctor speed and patient clarity.",
     iconName: "ClipboardList",
@@ -181,9 +177,8 @@ export const SERVICES: ServiceItem[] = [
     shortTitle: "Hospital management",
     badge: "Enterprise Hospital Suite",
     heroTagline: "Enterprise healthcare operating system with modular architecture for hospitals and multi-specialty centres.",
-    summary: "Coordinate admissions, beds, labs, pharmacy, and billing.",
     shortDescription:
-      "Comprehensive hospital management software covering OPD, IPD, Emergency, OT, Pharmacy, Ward Management, Laboratory, and Insurance with modular adaptability.",
+      "Coordinate admissions, beds, labs, pharmacy, and billing.",
     fullDescription:
       "Engineered for high-volume hospitals, MedsTech HMS bridges administrative, clinical, and financial departments into a cohesive ecosystem. Built with modular architecture, hospitals can deploy only the modules they require today and expand seamlessly as department capacity grows.",
     iconName: "Hospital",
@@ -223,9 +218,8 @@ export const SERVICES: ServiceItem[] = [
     shortTitle: "Healthcare websites",
     badge: "Institutional Web",
     heroTagline: "Tailor-made web portals for hospitals, diagnostic centres, nursing homes, and health institutions.",
-    summary: "Help patients find hospital services, doctors, and test bookings.",
     shortDescription:
-      "Bespoke digital platforms with custom UI/UX, specialty department showcases, diagnostic test booking, doctor finders, and administrative content management.",
+      "Help patients find hospital services, doctors, and test bookings.",
     fullDescription:
       "Every healthcare institution possesses distinct clinical strengths and brand identity. We design custom healthcare web portals that inspire patient confidence, make service exploration effortless, and turn website visits into confirmed appointments and lab bookings.",
     iconName: "Globe",
@@ -259,9 +253,8 @@ export const SERVICES: ServiceItem[] = [
     shortTitle: "Mobile apps",
     badge: "Mobile Health (mHealth)",
     heroTagline: "Native and cross-platform mobile apps for connected patient care and mobile doctor workflows.",
-    summary: "Connect doctors and patients with apps for iOS and Android.",
     shortDescription:
-      "End-to-end mobile development for iOS and Android. Build high-converting patient apps and on-the-go doctor clinical apps with video teleconsultation, payment gateways, and vitals sync.",
+      "Connect doctors and patients with apps for iOS and Android.",
     fullDescription:
       "We build robust, intuitive mobile applications that put healthcare in the palm of patients and doctors. From biometric-authenticated medical records to zero-lag WebRTC teleconsultations and intelligent medicine reminders, our mobile apps adhere to strict platform design standards.",
     iconName: "Smartphone",
@@ -291,9 +284,8 @@ export const SERVICES: ServiceItem[] = [
     shortTitle: "Healthcare research",
     badge: "Healthcare Innovation",
     heroTagline: "Pioneering the future of medicine with practical AI, medical computer vision, and clinical data intelligence.",
-    summary: "Build tools for medical imaging and clinical data analysis.",
     shortDescription:
-      "Collaborative research engineering for medical institutions, academic bodies, and healthtech innovators. Specializing in AI/ML, DICOM image processing, predictive clinical analytics, and IoT telemetry.",
+      "Build tools for medical imaging and clinical data analysis.",
     fullDescription:
       "MedsTech bridges the gap between theoretical medical research and production-grade software. We partner with universities, clinical investigators, and medical device innovators to transform complex algorithms and clinical hypotheses into functional, testable software solutions.",
     iconName: "Cpu",
@@ -324,8 +316,7 @@ export const PRODUCTS: ProductItem[] = [
   {
     id: "medstech-clinical",
     name: "MedsTech Clinical",
-    summary: "Appointments, records, prescriptions, and billing for clinics.",
-    tagline: "Intelligent Clinical Management Platform",
+    tagline: "Appointments, records, prescriptions, and billing for clinics.",
     category: "Clinical Software",
     overview:
       "A fast, modern clinic operating system designed for independent doctors, polyclinics, and specialty consulting rooms. Cuts administrative overhead in half so physicians can focus on patient care.",
@@ -354,8 +345,7 @@ export const PRODUCTS: ProductItem[] = [
   {
     id: "medstech-hospital",
     name: "MedsTech Hospital",
-    summary: "Manage admissions, beds, wards, and pharmacy in one place.",
-    tagline: "Modular Enterprise Hospital Management Suite",
+    tagline: "Manage admissions, beds, wards, and pharmacy in one place.",
     category: "Hospital Management",
     overview:
       "A complete hospital information system (HIS/HMS) uniting outpatient queues, inpatient admissions, operating theatres, pharmacy stocks, and corporate insurance billing in real time.",
@@ -384,8 +374,7 @@ export const PRODUCTS: ProductItem[] = [
   {
     id: "medstech-connect",
     name: "MedsTech Connect",
-    summary: "Mobile apps for appointments, video calls, and test results.",
-    tagline: "Dual-Faced Doctor & Patient Mobile Ecosystem",
+    tagline: "Mobile apps for appointments, video calls, and test results.",
     category: "Mobile Applications",
     overview:
       "A synchronized mobile experience uniting patients with their trusted healthcare providers through native iOS and Android apps, encrypted teleconsultation, and medication tracking.",
@@ -414,8 +403,7 @@ export const PRODUCTS: ProductItem[] = [
   {
     id: "medstech-digital",
     name: "MedsTech Digital",
-    summary: "Websites for doctors, clinics, and hospitals.",
-    tagline: "Authority Websites & Web Portals for Healthcare",
+    tagline: "Websites for doctors, clinics, and hospitals.",
     category: "Healthcare Websites",
     overview:
       "High-converting, medically optimized websites engineered for solo specialists, surgical centres, and hospital networks seeking an authoritative, search-optimized online presence.",
@@ -444,8 +432,7 @@ export const PRODUCTS: ProductItem[] = [
   {
     id: "medstech-research",
     name: "MedsTech Research",
-    summary: "Tools for medical imaging and clinical data analysis.",
-    tagline: "Clinical AI, Computer Vision & Data Analytics Suite",
+    tagline: "Tools for medical imaging and clinical data analysis.",
     category: "R&D & Innovation",
     overview:
       "Specialized machine learning pipelines and medical imaging analysis software built for medical researchers, clinical trials, and institutional health innovators.",
