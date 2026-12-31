@@ -2,33 +2,44 @@ import Link from "next/link";
 import Image from "next/image";
 import { COMPANY_INFO } from "@/lib/data";
 
-const links = [
-  { label: "Research", href: "/rd" },
-  { label: "Clinic demo", href: "/demo" },
-  { label: "Contact", href: "/contact" },
-];
-
 export default function Footer() {
   return (
     <footer className="premium-footer">
       <div className="site-container">
-        <div className="flex flex-wrap items-center justify-between gap-x-8 gap-y-5 py-7">
-          <Link href="/" className="brand-lockup" aria-label="MedsTech home">
-            <Image src="/images/logo.png" alt="" width={34} height={34} />
-            <span>Meds<span className="brand-accent">Tech</span></span>
-          </Link>
-          <nav aria-label="Footer navigation" className="flex flex-wrap gap-x-6 gap-y-3 text-sm text-brand-muted">
-            {links.map((link) => (
-              <Link key={link.href} href={link.href} className="hover:text-brand-red hover:underline">{link.label}</Link>
-            ))}
-          </nav>
-          <a href={`mailto:${COMPANY_INFO.email}`} className="text-sm text-brand-muted hover:text-brand-red hover:underline">
-            {COMPANY_INFO.email}
-          </a>
+        <div className="footer-layout">
+          <div>
+            <Link href="/" className="brand-lockup" aria-label="MedsTech home">
+              <Image src="/images/logo.png" alt="" width={42} height={42} />
+              <span>Meds<span className="brand-accent">Tech</span><small>MADE FOR HEALTHCARE</small></span>
+            </Link>
+            <p>Thoughtful technology.<br />For the people who care.</p>
+          </div>
+          <div>
+            <h3>For your practice</h3>
+            <Link href="/services/doctor-website-development">Doctor portfolios</Link>
+            <Link href="/services/clinical-management-system">Clinic management</Link>
+            <Link href="/services">All services</Link>
+            <Link href="/products">Products</Link>
+            <Link href="/demo">Explore the demo</Link>
+          </div>
+          <div>
+            <h3>Get to know us</h3>
+            <Link href="/about">About MedsTech</Link>
+            <Link href="/#approach">Our approach</Link>
+            <Link href="/portfolio">Portfolio</Link>
+            <Link href="/rd">Research</Link>
+            <Link href="/contact">Contact us</Link>
+          </div>
+          <div>
+            <h3>Let’s connect</h3>
+            <a href={`mailto:${COMPANY_INFO.email}`}>{COMPANY_INFO.email}</a>
+            <p>Have a practice in mind?<br />We’d love to hear about it.</p>
+          </div>
         </div>
         <div className="footer-bottom">
-          <span>© {new Date().getFullYear()} MedsTech</span>
-          <Link href="/admin" className="hover:text-brand-red hover:underline">Admin</Link>
+          <span>© {new Date().getFullYear()} MedsTech. All rights reserved.</span>
+          <span>Doctor portfolios &amp; clinic management software</span>
+          <Link href="/admin" className="hover:underline">Admin</Link>
         </div>
       </div>
     </footer>
