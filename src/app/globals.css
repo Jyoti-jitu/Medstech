@@ -168,7 +168,7 @@ body { color: var(--practice-ink); }
 .practice-strip svg { stroke-width: 1.4; width: 22px; }
 .section-space { padding-block: 95px; }
 .section-heading { display: flex; align-items: flex-end; justify-content: space-between; gap: 32px; margin-bottom: 38px; }
-.premium-site h2 { font-size: clamp(30px, 3.1vw, 43px); line-height: 1.18; font-weight: 650; letter-spacing: -.035em; }
+.premium-site main h2 { font-size: clamp(30px, 3.1vw, 43px); line-height: 1.18; font-weight: 650; letter-spacing: -.035em; }
 .section-heading p { font-size: 15px; line-height: 1.8; color: var(--practice-muted); padding-bottom: 3px; }
 .solution-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
 .solution-card { border-radius: 12px; padding: 38px 40px 0; position: relative; overflow: hidden; }
@@ -309,7 +309,7 @@ body { color: var(--practice-ink); }
   .practice-strip > div > div { font-size: 11px; gap: 6px; }
   .practice-strip svg { width: 18px; }
   .section-space { padding-block: 52px; }
-  .premium-site h2 { font-size: 32px; letter-spacing: -1.2px; }
+  .premium-site main h2 { font-size: 32px; letter-spacing: -1.2px; }
   .section-heading p { font-size: 14px; }
   .section-heading { margin-bottom: 28px; }
   .solution-grid { grid-template-columns: 1fr; gap: 18px; }

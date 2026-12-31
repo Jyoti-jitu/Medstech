@@ -10,9 +10,12 @@ const labelClass = "mb-1.5 block text-sm font-medium text-brand-charcoal";
 interface ContactFormProps {
   onOpenConsultation?: () => void;
   defaultService?: string;
+  headingLevel?: 1 | 2;
 }
 
-export default function ContactForm({ onOpenConsultation, defaultService }: ContactFormProps) {
+export default function ContactForm({ onOpenConsultation, defaultService, headingLevel = 1 }: ContactFormProps) {
+  const Heading = headingLevel === 2 ? "h2" : "h1";
+  const Subheading = headingLevel === 2 ? "h3" : "h2";
   const [fullName, setFullName] = useState("");
   const [organization, setOrganization] = useState("");
   const [email, setEmail] = useState("");
@@ -86,11 +89,11 @@ export default function ContactForm({ onOpenConsultation, defaultService }: Cont
 
   return (
     <section id="contact" className="site-container py-12 sm:py-16" aria-labelledby="contact-heading">
-      <h1 id="contact-heading" className="mb-7 text-4xl font-semibold tracking-tight">Contact us</h1>
+      <Heading id="contact-heading" className="mb-7 text-4xl font-semibold tracking-tight">Contact us</Heading>
 
       <div className="grid items-start gap-6 lg:grid-cols-[1fr_1.4fr]">
         <div className="rounded-xl border border-brand-border bg-brand-lightgrey/60 p-5 sm:p-6">
-          <h2 className="mb-4 text-lg font-semibold">Contact details</h2>
+          <Subheading className="mb-4 text-lg font-semibold">Contact details</Subheading>
           <ul className="space-y-4 text-sm leading-relaxed text-brand-muted">
             <li className="flex items-start gap-3">
               <Phone size={18} className="mt-0.5 shrink-0 text-brand-red" aria-hidden="true" />
@@ -129,14 +132,14 @@ export default function ContactForm({ onOpenConsultation, defaultService }: Cont
           {isSubmitted ? (
             <div className="space-y-3">
               <div role="status">
-                <h2 className="text-xl font-semibold">Message sent</h2>
+                <Subheading className="text-xl font-semibold">Message sent</Subheading>
                 {submittedId && <p className="mt-2 text-sm text-brand-muted">Your reference is <strong>{submittedId}</strong>.</p>}
               </div>
               <button type="button" onClick={handleReset} className="premium-button button-outline">Send another message</button>
             </div>
           ) : (
             <>
-              <h2 className="text-lg font-semibold">Send a message</h2>
+              <Subheading className="text-lg font-semibold">Send a message</Subheading>
               <p className="mb-5 mt-1 text-sm text-brand-muted">Fields marked * are required.</p>
               {errorMessage && <p role="alert" className="mb-4 rounded-lg bg-red-50 p-3 text-sm text-red-700">{errorMessage}</p>}
 

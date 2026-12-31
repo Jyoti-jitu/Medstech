@@ -3,22 +3,50 @@ import type { ProductItem } from "@/lib/data";
 interface ProductCardProps {
   product: ProductItem;
   onRequestDemo: (productName: string) => void;
+  headingLevel?: 2 | 3;
 }
 
-export default function ProductCard({ product, onRequestDemo }: ProductCardProps) {
+export default function ProductCard({ product, onRequestDemo, headingLevel = 2 }: ProductCardProps) {
+  const Heading = headingLevel === 3 ? "h3" : "h2";
+
   return (
-    <article className="flex flex-col items-start rounded-xl border border-brand-border bg-white p-5 sm:p-6">
-      <h2 className="text-lg font-semibold text-brand-charcoal">{product.name}</h2>
-      <p className="mt-2 text-sm leading-relaxed text-brand-muted">{product.tagline}</p>
-      <details className="mb-auto mt-2 w-full text-sm">
-        <summary className="cursor-pointer py-3 font-medium text-brand-red hover:underline">Features</summary>
-        <ul className="mb-3 list-disc space-y-1.5 pl-5 text-brand-muted">
-          {product.keyFeatures.map((feature) => <li key={feature}>{feature}</li>)}
-        </ul>
+    <article className="flex flex-col items-start rounded-xl border border-brand-border bg-white p-4 sm:p-5">
+      <Heading className="text-lg font-semibold text-brand-charcoal">{product.name}</Heading>
+      <p className="mt-1 text-sm leading-relaxed text-brand-muted">{product.summary}</p>
+      <details className="mt-2 w-full text-sm text-brand-muted">
+        <summary className="cursor-pointer py-2 font-medium text-brand-red hover:underline">Features and specs</summary>
+        <div className="space-y-3 pb-2 pt-1 leading-relaxed">
+          <div>
+            <p className="font-semibold text-brand-charcoal">{product.tagline}</p>
+            <p className="mt-1">{product.overview}</p>
+          </div>
+          <div>
+            <p className="font-semibold text-brand-charcoal">Features</p>
+            <ul className="mt-1 list-disc space-y-1 pl-5">
+              {product.keyFeatures.map((feature) => <li key={feature}>{feature}</li>)}
+            </ul>
+          </div>
+          <div>
+            <p className="font-semibold text-brand-charcoal">Benefits</p>
+            <ul className="mt-1 list-disc space-y-1 pl-5">
+              {product.benefits.map((benefit) => <li key={benefit}>{benefit}</li>)}
+            </ul>
+          </div>
+          {product.stats && (
+            <dl className="space-y-1 rounded-lg bg-brand-lightgrey p-3">
+              {product.stats.map(({ label, value }) => (
+                <div key={label} className="flex flex-wrap justify-between gap-x-3">
+                  <dt>{label}</dt>
+                  <dd className="font-medium text-brand-charcoal">{value}</dd>
+                </div>
+              ))}
+            </dl>
+          )}
+        </div>
       </details>
       <button
         type="button"
-        className="premium-button button-outline mt-3"
+        className="premium-button button-outline mt-2"
         aria-label={`Request demo for ${product.name}`}
         onClick={() => onRequestDemo(product.name)}
       >
